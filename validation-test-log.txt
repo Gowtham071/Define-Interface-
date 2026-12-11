@@ -1,0 +1,68 @@
+================================================================================
+VIRTUAL SENSOR INTERFACE VALIDATION LOG (SYNTHETIC PRACTICE DATA)
+Project: Swynex Technologies - Embedded Systems Internship (Curriculum V2 / Task 01)
+Script: src/sensor_interface_validator.py
+Execution Timestamp (UTC): 2026-12-11T16:11:00Z
+================================================================================
+
+[TEST T01] Normal Input (input/practice-data.csv - 24 synthetic records)
+Command: python3 src/sensor_interface_validator.py input/practice-data.csv output/validated-sensor-output.csv output/validated-sensor-output.json
+Exit Code: 0
+Observed Output:
+{
+  "status": "PASS",
+  "total_records": 24,
+  "valid_records": 24,
+  "invalid_records": 0,
+  "errors": []
+}
+
+--------------------------------------------------------------------------------
+[TEST T02-A] Empty Input Dataset (test-inputs/test-empty-records.csv - 0 records)
+Command: python3 src/sensor_interface_validator.py test-inputs/test-empty-records.csv
+Exit Code: 2
+Observed Output:
+{
+  "status": "ERROR",
+  "total_records": 0,
+  "valid_records": 0,
+  "invalid_records": 0,
+  "errors": [
+    "Empty dataset: 0 data records present."
+  ]
+}
+
+--------------------------------------------------------------------------------
+[TEST T02-B] Missing Field Values (test-inputs/test-missing-values.csv - blank value & sensor)
+Command: python3 src/sensor_interface_validator.py test-inputs/test-missing-values.csv
+Exit Code: 2
+Observed Output:
+{
+  "status": "FAIL",
+  "total_records": 2,
+  "valid_records": 0,
+  "invalid_records": 2,
+  "errors": [
+    "Row 1: Missing or empty required field 'value'.",
+    "Row 2: Missing or empty required field 'sensor'."
+  ]
+}
+
+--------------------------------------------------------------------------------
+[TEST T03] Constraint Violation (test-inputs/test-constraint-violation.csv - range, sensor, status)
+Command: python3 src/sensor_interface_validator.py test-inputs/test-constraint-violation.csv
+Exit Code: 2
+Observed Output:
+{
+  "status": "FAIL",
+  "total_records": 4,
+  "valid_records": 0,
+  "invalid_records": 4,
+  "errors": [
+    "Row 1 (SAMPLE-9101): Sensor 'voltage' value -15.0 V violates interface range [0.0, 100.0] V.",
+    "Row 2 (SAMPLE-9102): Sensor 'temperature' value 180.0 \u00b0C violates interface range [-40.0, 125.0] \u00b0C.",
+    "Row 3 (SAMPLE-9103): Unsupported sensor 'pressure'. Allowed: ['voltage', 'current', 'temperature'].",
+    "Row 4 (SAMPLE-9104): Invalid status 'invalid_state'. Allowed: ['closed', 'open', 'pending']."
+  ]
+}
+================================================================================
